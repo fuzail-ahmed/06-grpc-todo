@@ -1,0 +1,86 @@
+syntax = "proto3";
+
+package grpc_todo;
+option go_package= "github.com/fuzail-ahmed/06-grpc-todo/proto;proto";
+
+import "google/protobuf/timestamp.proto";
+
+// Todo Service
+service TodoService {
+	rpc AddTask (AddTaskRequest) returns (AddTaskResponse);
+	rpc ViewTask (ViewTaskRequest) returns (ViewTaskResponse);
+	rpc ListTasks (ListTasksRequest) returns (ListTasksResponse);
+	rpc MarkComplete (MarkCompleteRequest) returns (MarkCompleteResponse);
+	rpc EditTask (EditTaskRequest) returns (EditTaskResponse);
+	rpc DeleteTask (DeleteTaskRequest) returns (DeleteTaskResponse);
+}
+
+
+message Task {
+  int64 id = 1;
+  string title = 2;
+  string description = 3;
+  bool done = 4;
+  google.protobuf.Timestamp created_at = 5;
+  google.protobuf.Timestamp updated_at = 6;
+}
+
+message AddTaskRequest {
+	string title = 1;
+	string description = 2;
+}
+message AddTaskResponse {
+	int32 status = 1;
+	string message = 2;
+}
+
+message ViewTaskRequest {
+	int32 task_id = 1;
+}
+
+message ViewTaskResponse {
+	int32 status = 1;
+	string message = 2;
+	Task data = 3;
+}
+
+message ListTasksRequest {
+	bool only_pending = 1;
+	int32 limit = 2;
+	int32 page = 3;
+}
+message ListTasksResponse {
+	int32 status = 1;
+	string message = 2;
+	repeated Task data = 3;
+}
+
+message MarkCompleteRequest {
+	string id = 1;
+	bool done = 2;
+}
+message MarkCompleteResponse {
+	int32 status = 1;
+	string message = 2;
+	Task data = 3;
+}
+
+message EditTaskRequest {
+	int32 task_id = 1;
+	string title = 2;
+	string description = 3;
+	bool done = 4;
+}
+message EditTaskResponse {
+	int32 status = 1;
+	string message = 2;
+	Task data = 3;
+}
+
+message DeleteTaskRequest {
+	int32 task_id = 1;
+}
+message DeleteTaskResponse {
+	int32 status = 1;
+	string message = 2;
+}
