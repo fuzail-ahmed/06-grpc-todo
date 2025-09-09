@@ -1,0 +1,52 @@
+# Binaries
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+*.test
+*.out
+
+# Go build output
+/bin/
+/build/
+/dist/
+/release/
+/*.exe
+*.log
+
+# Go workspace files
+go.work
+go.work.sum
+
+# Dependency directories (if vendored)
+vendor/
+
+# IDE/editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+*.DS_Store
+
+# OS files
+Thumbs.db
+
+# Generated Protobuf / gRPC files (if you don't want to commit generated code)
+# Uncomment if you prefer not checking in generated stubs
+# proto/*.pb.go
+# proto/*_grpc.pb.go
+
+# JSON database / app data
+tasks.json
+
+# Coverage reports
+coverage.out
+*.coverprofile
+
+# Temporary files
+tmp/
+*.tmp
+
+
+.env
