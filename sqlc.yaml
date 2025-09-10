@@ -1,0 +1,10 @@
+version: "2"
+sql:
+  - engine: "postgresql"
+    schema: "db/migrations"   # folder (or file) containing DDL SQL
+    queries: "db/queries"     # folder containing your .sql query files
+    gen:
+      go:
+        out: "db/sqlc"        # where generated Go code will be written
+        package: "db"         # package name for generated code
+        sql_package: "pgx/v5" # recommended: generated code's DB driver import
